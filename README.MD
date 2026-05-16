@@ -23,14 +23,14 @@ Telegram-бот для знакомств с анкетами, трёхуров�
 
 ```mermaid
 flowchart TD
-    TG[Telegram Bot API] --> BOT[Bot Service: aiogram handlers + FSM]
-    BOT --> CRUD[CRUD/Ranking Service]
+    TG[Telegram Bot API] --> BOT[Bot Service: aiogram + FSM]
+    BOT --> CRUD[CRUD / Ranking Service]
     CRUD --> DB[(SQLite / PostgreSQL)]
-    CRUD --> REDIS[(Redis — кэш анкет profiles:{user_id})]
-    CRUD --> STREAM[(Redis Streams — MQ events dating_bot:events)]
-    BOT --> S3[(MinIO / S3 — фото профилей)]
+    CRUD --> REDIS[(Redis - profile cache)]
+    CRUD --> STREAM[(Redis Streams - MQ dating_bot:events)]
+    BOT --> S3[(MinIO / S3 - photos)]
     CELERY[Celery Worker] --> CRUD
-    CELERY --> REDIS[(Redis — broker/backend)]
+    CELERY --> REDIS
     CI[GitHub Actions] --> CHECKS[compileall + unit tests]
 ```
 
